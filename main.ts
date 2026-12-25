@@ -119,7 +119,9 @@ function entries(state: BotState, batch: Batch, room: number): OrderInput[] {
   const minBuyers = starving ? 4 : hungry ? 6 : 9;
   const minShare = starving ? 1.1 : hungry ? 1.5 : 2.4;
   const minGain = starving ? 1.0 : hungry ? 1.08 : 1.25;
-  const maxGain = starving ? 3.2 : 2.1;
+  // A curve already up 2x before we arrive has spent its second
+  // wave on somebody else; the sniper waits for a fresher climb.
+  const maxGain = starving ? 3.2 : 2.0;
 
   const candidates: { mint: string; score: number; size: bigint }[] = [];
   for (const [mint, f] of flows) {
